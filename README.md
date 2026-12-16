@@ -70,12 +70,35 @@ flowchart LR
 
 The DAG chooses DuckDB or Athena with its `target` parameter. Raw CSV is not uploaded to S3.
 
-Details and per-component status: [docs/architecture.md](docs/architecture.md).
+### Status of each component
+
+| Component | Status |
+|---|---|
+| Download + CSV -> Parquet (bronze), local | Done (milestone 1) |
+| dbt star schema on DuckDB | Done; run on real data for one department-year (milestone 2) |
+| CI (lint, tests, dbt, terraform validate) | Done (milestone 1) |
+| Terraform for S3 / Glue / Athena / budget | Applied in `eu-north-1` (milestone 3) |
+| Bronze on S3, Glue catalog table, Athena queries | Done by hand for one department-year, no crawler (milestone 3) |
+| S3 raw upload | Not written yet (the DAG uploads the bronze Parquet only) |
+| dbt on Athena | Done for one department-year (milestone 4) |
+| Airflow orchestration | Local Docker DAG, `local` and `athena` targets, one department-year, no schedule (milestone 5) |
+| Cost report | [docs/cost-report.md](docs/cost-report.md) and `scripts/cost_report.py` (milestone 6) |
+
+### Where the gold tables live
+
+The dbt tables of `dvf_gold` are written under `gold/dvf_gold/<table>` in the lake bucket. The
+Athena workgroup does not enforce its configuration (`enforce_workgroup_configuration = false`),
+so the dbt profile's `s3_data_dir` applies. Query results go to `athena-results/queries/` and
+expire after 7 days; the gold tables are not subject to that rule.
+
 Design decisions: [docs/decisions/](docs/decisions/).
 
 ## Data model
 
-`fact_sale` (grain: one sale) with `dim_date`, `dim_commune`, `dim_property_type`.
+`fact_sale` (grain: one sale, `id_mutation`) with `dim_date`, `dim_commune`, `dim_property_type`.
+DVF repeats the total price on every line of a sale, so lines are aggregated first; a naive sum
+over lines would multiply the price by the number of lines, and the dbt test
+`assert_sale_total_not_duplicated` guards that.
 
 Star schema (grain: one row per sale; the three flags mark sales to exclude from price analyses).
 
@@ -264,7 +287,6 @@ incremental models and a multi-year load are not done.
 | Document | Content |
 |---|---|
 | [docs/README.md](docs/README.md) | Index of all documents |
-| [docs/architecture.md](docs/architecture.md) | Components and their status |
 | [docs/decisions/](docs/decisions/) | Architecture decision records |
 | [docs/data-dictionary.md](docs/data-dictionary.md) | Columns of the gold tables |
 | [docs/dbt-on-athena.md](docs/dbt-on-athena.md) | Running dbt on Athena |
@@ -285,7 +307,7 @@ dbt/                staging + marts (DuckDB and Athena profiles)
 terraform/          S3, Glue database, Athena workgroup, budget
 airflow/            local Airflow (Docker) DAG
 scripts/            cost report script
-docs/               architecture, decisions, reports
+docs/               decisions, data dictionary, reports
 tests/              pytest + synthetic fixture
 sql/athena/         Athena table definition and checks
 .github/workflows/  CI
