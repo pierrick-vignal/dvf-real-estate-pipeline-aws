@@ -272,6 +272,25 @@ incremental models and a multi-year load are not done.
 | 5 | Airflow orchestration (local Docker first) | Done locally: Airflow DAG with a `local` (DuckDB) and an `athena` target, full DAG tested with `airflow dags test` on both targets, not triggered through the scheduler, see [airflow/README.md](airflow/README.md) |
 | 6 | Cost report, docs, optional Spark/Glue job comparison | Cost report done ([docs/cost-report.md](docs/cost-report.md)); Spark/Glue comparison not started |
 
+## Tests and CI
+
+GitHub Actions runs on every pull request and every push to `main` (continuous integration only:
+nothing is deployed automatically).
+
+| Check | Where it runs |
+|---|---|
+| `ruff check src tests`, `pytest` (8 tests, including documentation consistency) | CI |
+| `dbt build` on DuckDB with the synthetic fixture (5 models, 23 data tests) | CI |
+| `terraform fmt -check`, `init -backend=false`, `validate` | CI |
+| dbt on the real Herault 2024 data (DuckDB) and on Athena | By hand only |
+| `dvf download`, `terraform apply`, the Airflow DAG | By hand only |
+
+Why the CI is limited to the fixture and DuckDB: it needs no AWS account, no credentials and no
+cost, and it does not depend on an external website being available. The consequence is that the
+28 of 28 dbt results in CI cover the synthetic fixture, not real data. Real-data and Athena runs
+were done manually and are described above. Not done yet: SQL linting (for example sqlfluff),
+pre-commit hooks, and `ruff` on `airflow/` and `scripts/`.
+
 ## Known limitations
 
 - One department and one year (Herault, 2024) only: no multi-year or national load yet.
