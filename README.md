@@ -165,6 +165,20 @@ Limits: deduplication and exclusion thresholds are heuristics that were not vali
 external source; medians for communes near the 10-sale threshold are fragile; one department and
 one year only, so no trend can be read from it.
 
+## Sales dashboard
+
+[![Sales dashboard](docs/img/dashboard.png)](docs/dashboard/index.html)
+
+An interactive page on the gold tables: sales, median prices, distribution and commune ranking,
+filtered by property type, quarter and commune. It is one HTML file with no server or external
+library: download [docs/dashboard/index.html](docs/dashboard/index.html) and open it in a browser.
+Design, checks and limits: [docs/dashboard.md](docs/dashboard.md).
+
+```bash
+dvf dashboard            # reads data/dvf.duckdb, writes docs/dashboard/index.html
+make dashboard-sample    # same chain on the synthetic fixture, labelled as synthetic
+```
+
 ## Quick start (local, no AWS needed)
 
 ```bash
@@ -279,7 +293,7 @@ nothing is deployed automatically).
 
 | Check | Where it runs |
 |---|---|
-| `ruff check src tests`, `pytest` (8 tests, including documentation consistency) | CI |
+| `ruff check src tests`, `pytest` (12 tests, including documentation consistency and dashboard aggregates) | CI |
 | `dbt build` on DuckDB with the synthetic fixture (5 models, 23 data tests) | CI |
 | `terraform fmt -check`, `init -backend=false`, `validate` | CI |
 | dbt on the real Herault 2024 data (DuckDB) and on Athena | By hand only |
@@ -311,6 +325,7 @@ pre-commit hooks, and `ruff` on `airflow/` and `scripts/`.
 | [docs/dbt-on-athena.md](docs/dbt-on-athena.md) | Running dbt on Athena |
 | [docs/terraform-state-backend.md](docs/terraform-state-backend.md) | Terraform state in S3 |
 | [docs/cost-report.md](docs/cost-report.md) | Measured costs and projections |
+| [docs/dashboard.md](docs/dashboard.md) | Sales dashboard: design, checks, limits |
 | [airflow/README.md](airflow/README.md) | Local orchestration |
 
 ## Cost control
@@ -321,7 +336,7 @@ does not block spending. Deploying is a manual step (see [terraform/README.md](t
 ## Layout
 
 ```
-src/dvf_pipeline/   download + CSV -> Parquet
+src/dvf_pipeline/   download, CSV -> Parquet, dashboard export
 dbt/                staging + marts (DuckDB and Athena profiles)
 terraform/          S3, Glue database, Athena workgroup, budget
 airflow/            local Airflow (Docker) DAG

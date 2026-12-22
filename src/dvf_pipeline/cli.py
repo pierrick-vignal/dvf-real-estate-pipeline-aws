@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .bronze import csv_to_bronze
+from .dashboard import build_dashboard
 from .download import download
 
 
@@ -22,11 +23,18 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--year", type=int, required=True)
     b.add_argument("--department", required=True)
 
+    h = sub.add_parser("dashboard", help="build the static dashboard from the gold tables")
+    h.add_argument("--db", type=Path, default=Path("data/dvf.duckdb"))
+    h.add_argument("--out", type=Path, default=Path("docs/dashboard/index.html"))
+    h.add_argument("--synthetic", action="store_true", help="label the page as synthetic data")
+
     args = p.parse_args(argv)
     if args.cmd == "download":
         print(download(args.year, args.department, args.dest))
-    else:
+    elif args.cmd == "bronze":
         print(csv_to_bronze(args.input, args.out, args.year, args.department))
+    else:
+        print(build_dashboard(args.db, args.out, args.synthetic))
 
 
 if __name__ == "__main__":

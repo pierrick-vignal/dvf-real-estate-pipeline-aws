@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Real-estate sales dashboard</title>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --series:#2a78d6; --band:#cde2fb; --border:rgba(11,11,11,.10);
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --series:#3987e5; --band:#104281; --border:rgba(255,255,255,.10);
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;margin:0}
+h2{font-size:15px;margin:0}
+p.sub{margin:4px 0 0;color:var(--ink2)}
+.banner{margin:12px 0 0;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.filters label{display:flex;flex-direction:column;gap:4px;color:var(--ink2);font-size:12px}
+select,input,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+button{cursor:pointer;align-self:flex-end}
+button[aria-pressed=true]{border-color:var(--series);box-shadow:inset 0 0 0 1px var(--series)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi .label{color:var(--ink2);font-size:12px}
+.kpi .value{font-size:28px;font-weight:650}
+.kpi .note{color:var(--muted);font-size:12px}
+.wide{grid-column:1/-1}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.head .tools{display:flex;gap:6px}
+.head button{padding:2px 10px;font-size:12px}
+svg{display:block;width:100%;height:auto;margin-top:8px}
+svg text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+svg text.cat{fill:var(--ink2);font-size:12px}
+svg text.val{fill:var(--ink);font-size:11px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th{color:var(--ink2);font-weight:600;font-size:12px;cursor:pointer}
+th:first-child,td:first-child{text-align:left}
+.scroll{max-height:380px;overflow:auto;margin-top:8px}
+td:first-child{white-space:normal}
+td a{color:var(--series);cursor:pointer;text-decoration:underline}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:12px;white-space:pre;display:none;z-index:9}
+footer{color:var(--ink2);font-size:12px;margin-top:20px;max-width:760px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Real-estate sales dashboard</h1>
+  <p class="sub" id="subtitle"></p>
+  <p class="banner" id="synthetic" hidden>Synthetic sample data: none of these figures describes a real market.</p>
+
+  <div class="filters">
+    <label>Property type
+      <select id="type">
+        <option value="all">All sales</option><option value="house">Houses</option>
+        <option value="apartment">Apartments</option><option value="other">Land / other</option>
+      </select></label>
+    <label>Period
+      <select id="period">
+        <option value="year">Full year</option><option value="Q1">Q1</option><option value="Q2">Q2</option>
+        <option value="Q3">Q3</option><option value="Q4">Q4</option>
+      </select></label>
+    <label>Commune
+      <input id="commune" list="communes" placeholder="Whole department" autocomplete="off">
+      <datalist id="communes"></datalist></label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card"><h2>Sales per month</h2><div id="volume"></div></div>
+    <div class="card"><h2>Median price per m² by month (EUR)</h2><div id="trend"></div></div>
+    <div class="card"><div class="head"><h2 id="rankTitle"></h2>
+      <div class="tools" id="rankTools">
+        <button type="button" data-rank="high">Highest price</button>
+        <button type="button" data-rank="low">Lowest price</button>
+        <button type="button" data-rank="volume">Most sales</button>
+      </div></div><div id="ranking"></div></div>
+    <div class="card"><h2>Distribution of price per m² (department)</h2><div id="hist"></div></div>
+    <div class="card wide"><h2>Communes</h2><div class="scroll"><table id="table"></table></div></div>
+  </section>
+
+  <footer id="method"></footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '–' : n.toLocaleString('en-GB');
+const eur = n => n == null ? '–' : '€' + fmt(n);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label = code => `${D.communes[code]} (${code})`;
+const byLabel = new Map(Object.keys(D.communes).map(c => [label(c).toLowerCase(), c]));
+const state = {type:'all', period:'year', commune:'', rank:'high', sort:1, dir:-1};
+
+const cell = code => D.scopes[code]?.cells[`${state.type}|${state.period}`] || [0,null,0,null,null,null];
+const inPeriod = m => state.period === 'year' || Math.floor(m/3) === +state.period[1]-1;
+
+function niceMax(v){
+  if (!(v > 0)) return 1;
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1,2,3,4,5,6,8,10].map(k => k*p).find(k => k >= v);
+}
+const W = 520, H = 230, L = 46, R = 8, T = 10, B = 24;
+const tip = s => `data-tip="${esc(s)}"`;
+function frame(max, body){
+  const ticks = [0,.25,.5,.75,1].map(k => {
+    const y = T + (H-T-B)*(1-k);
+    return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(${k ? '--grid' : '--axis'})"/>`
+      + `<text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(Math.round(max*k))}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${ticks}${body}</svg>`;
+}
+// Column with rounded data end, square at the baseline.
+function column(x, y, w, h){
+  const r = Math.min(4, w/2, h);
+  return `M${x} ${y+h}V${y+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${h-r}z`;
+}
+function columns(values, xLabels, tips, faded = () => false){
+  const max = niceMax(Math.max(...values)), step = (W-L-R)/values.length, h0 = H-T-B;
+  return frame(max, values.map((v,i) => {
+    const x = L + i*step, h = h0*v/max;
+    return (v ? `<path d="${column(x+1, T+h0-h, step-2, h)}" fill="var(--series)" opacity="${faded(i) ? .3 : 1}"/>` : '')
+      + `<rect x="${x}" y="${T}" width="${step}" height="${h0}" fill="transparent" ${tip(tips[i])}/>`
+      + (xLabels[i] ? `<text x="${x+step/2}" y="${H-8}" text-anchor="middle">${xLabels[i]}</text>` : '');
+  }).join(''));
+}
+function line(values){
+  if (values.every(v => v == null)) return empty(`Fewer than ${D.minSales} priced sales in every month`);
+  const max = niceMax(Math.max(...values.filter(v => v != null))*1.05), step = (W-L-R)/12, h0 = H-T-B;
+  const x = i => L + step*(i+.5), y = v => T + h0*(1-v/max);
+  let path = '', pen = 'M', marks = '';
+  values.forEach((v,i) => {
+    if (v == null) pen = 'M';
+    else {
+      path += `${pen}${x(i)} ${y(v)}`; pen = 'L';
+      marks += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2" opacity="${inPeriod(i) ? 1 : .3}"/>`;
+    }
+    marks += `<rect x="${L+i*step}" y="${T}" width="${step}" height="${h0}" fill="transparent" ${tip(MONTHS[i]+': '+(v == null ? 'too few sales' : eur(v)+' / m²'))}/>`
+      + `<text x="${x(i)}" y="${H-8}" text-anchor="middle">${MONTHS[i]}</text>`;
+  });
+  return frame(max, `<path d="${path}" fill="none" stroke="var(--series)" stroke-width="2"/>${marks}`);
+}
+const empty = msg => `<div class="empty">${esc(msg)}</div>`;
+
+function ranking(){
+  const rows = Object.keys(D.communes).map(c => ({c, v:cell(c)}))
+    .filter(r => state.rank === 'volume' ? r.v[0] > 0 : r.v[4] != null);
+  const val = r => state.rank === 'volume' ? r.v[0] : r.v[4];
+  rows.sort((a,b) => (state.rank === 'low' ? 1 : -1) * (val(a)-val(b)));
+  let top = rows.slice(0, 12);
+  if (state.commune && !top.some(r => r.c === state.commune)) {
+    const own = rows.find(r => r.c === state.commune);
+    if (own) top = [...top.slice(0, 11), own];
+  }
+  $('rankTitle').textContent = state.rank === 'volume' ? 'Communes with the most sales' : `Median price per m²: ${state.rank === 'high' ? 'highest' : 'lowest'} communes`;
+  if (!top.length) return empty(`No commune reaches ${D.minSales} priced sales`);
+  const max = Math.max(...top.map(val)), x0 = 170, row = 22, bw = W-x0-60;
+  return `<svg viewBox="0 0 ${W} ${top.length*row+4}" role="img">` + top.map((r,i) => {
+    const w = Math.max(2, bw*val(r)/max), y = i*row+4, k = Math.min(4, w), name = D.communes[r.c];
+    const shown = state.rank === 'volume' ? fmt(val(r)) : eur(val(r));
+    const hint = `${name}\n${fmt(r.v[0])} sales\nmedian ${eur(r.v[4])} / m²`;
+    return `<path d="M${x0} ${y}h${w-k}q${k} 0 ${k} ${k}v${14-2*k}q0 ${k} ${-k} ${k}h${k-w}z" fill="var(--series)" opacity="${state.commune && r.c !== state.commune ? .35 : 1}"/>`
+      + `<text class="cat" x="${x0-8}" y="${y+11}" text-anchor="end">${esc(name.length > 24 ? name.slice(0,23)+'…' : name)}</text>`
+      + `<text class="val" x="${x0+w+6}" y="${y+11}">${shown}</text>`
+      + `<rect x="0" y="${y-3}" width="${W}" height="${row}" fill="transparent" ${tip(hint)} data-code="${r.c}" style="cursor:pointer"/>`;
+  }).join('') + '</svg>';
+}
+
+function histogram(){
+  const bins = D.scopes[''].hist?.[`${state.type}|${state.period}`];
+  if (!bins || bins.reduce((a,b) => a+b, 0) < D.minSales) return empty('No priced sales for this selection');
+  const n = bins.length, w = D.binWidth, own = state.commune ? cell(state.commune)[4] : null;
+  const names = bins.map((_,i) => i === n-1 ? `≥ €${fmt(i*w)}` : `€${fmt(i*w)} – ${fmt((i+1)*w)}`);
+  const mine = own == null ? -1 : Math.min(n-1, Math.floor(own/w));
+  const svg = columns(bins, bins.map((_,i) => i % 4 ? '' : fmt(i*w) + (i === n-1 ? '+' : '')),
+    bins.map((v,i) => `${names[i]} / m²\n${fmt(v)} sales`), i => mine >= 0 && i !== mine);
+  return svg + (mine >= 0 ? `<p class="sub">Highlighted: bin of the median of ${esc(D.communes[state.commune])}.</p>` : '');
+}
+
+const COLS = [['Commune',c => D.communes[c]], ['Sales',c => cell(c)[0]], ['Median price',c => cell(c)[1]],
+  ['Lower quartile €/m²',c => cell(c)[3]], ['Median €/m²',c => cell(c)[4]], ['Upper quartile €/m²',c => cell(c)[5]]];
+function table(){
+  const get = COLS[state.sort][1];
+  const rows = Object.keys(D.communes).filter(c => cell(c)[0] > 0 && (!state.commune || c === state.commune));
+  rows.sort((a,b) => {
+    const x = get(a), y = get(b);
+    if (x == null || y == null) return (x == null) - (y == null);
+    return state.dir * (typeof x === 'string' ? x.localeCompare(y) : x-y);
+  });
+  $('table').innerHTML = `<thead><tr>${COLS.map((c,i) => `<th data-sort="${i}">${c[0]}${i === state.sort ? (state.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>`
+    + rows.map(c => `<tr><td><a data-code="${c}">${esc(D.communes[c])}</a></td><td>${fmt(cell(c)[0])}</td><td>${eur(cell(c)[1])}</td><td>${eur(cell(c)[3])}</td><td>${eur(cell(c)[4])}</td><td>${eur(cell(c)[5])}</td></tr>`).join('')
+    + '</tbody>';
+}
+
+function draw(){
+  const code = state.commune, v = cell(code);
+  const monthly = D.scopes[code]?.monthly[state.type] || {sales:Array(12).fill(0), median:Array(12).fill(null)};
+  const scope = code ? D.communes[code] : `Department ${D.departments.join(', ')}`;
+  const active = Object.keys(D.communes).filter(c => cell(c)[0] > 0).length;
+  $('subtitle').textContent = `${scope}, ${D.year}. Built from the gold star schema of the pipeline.`;
+  const few = `needs at least ${D.minSales} sales`;
+  const kpis = [
+    ['Sales', fmt(v[0]), 'all sales of the selection'],
+    ['Median sale price', eur(v[1]), v[1] == null ? few : 'flagged sales excluded'],
+    ['Median price per m²', eur(v[4]), v[4] == null ? few : `half of sales between ${eur(v[3])} and ${eur(v[5])}`],
+    code ? ['Priced sales', fmt(v[2]), 'sales behind the €/m² figures']
+         : ['Communes with sales', fmt(active), 'for this type and period'],
+  ];
+  $('kpis').innerHTML = kpis.map(([l,val,note]) => `<div class="card kpi"><div class="label">${l}</div><div class="value">${val}</div><div class="note">${note}</div></div>`).join('');
+  $('volume').innerHTML = columns(monthly.sales, MONTHS, monthly.sales.map((n,i) => `${MONTHS[i]}: ${fmt(n)} sales`), i => !inPeriod(i));
+  $('trend').innerHTML = state.type === 'other' ? empty('No built area, so no price per m²') : line(monthly.median);
+  $('ranking').innerHTML = ranking();
+  $('hist').innerHTML = histogram();
+  document.querySelectorAll('#rankTools button').forEach(b => b.setAttribute('aria-pressed', b.dataset.rank === state.rank));
+  table();
+}
+
+function select(code){
+  state.commune = code;
+  $('commune').value = code ? label(code) : '';
+  draw();
+}
+$('communes').innerHTML = Object.keys(D.communes).map(c => `<option value="${esc(label(c))}">`).join('');
+$('type').onchange = e => { state.type = e.target.value; draw(); };
+$('period').onchange = e => { state.period = e.target.value; draw(); };
+$('commune').oninput = e => {
+  const code = byLabel.get(e.target.value.trim().toLowerCase());
+  if (code || !e.target.value) { state.commune = code || ''; draw(); }
+};
+$('reset').onclick = () => { state.type = $('type').value = 'all'; state.period = $('period').value = 'year'; select(''); };
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.rank) { state.rank = t.dataset.rank; draw(); }
+  else if (t.dataset.sort) { const i = +t.dataset.sort; state.dir = i === state.sort ? -state.dir : (i ? -1 : 1); state.sort = i; table(); }
+  else if (t.dataset.code) select(t.dataset.code);
+});
+document.addEventListener('mousemove', e => {
+  const s = e.target.dataset?.tip, box = $('tip');
+  box.style.display = s ? 'block' : 'none';
+  if (!s) return;
+  box.textContent = s;
+  box.style.left = Math.min(e.clientX+12, innerWidth-box.offsetWidth-8) + 'px';
+  box.style.top = (e.clientY+14) + 'px';
+});
+$('synthetic').hidden = !D.synthetic;
+$('method').innerHTML = `<p>${fmt(D.totalSales)} sales in the model. ${fmt(D.flaggedSales)} are flagged as mixed use, spanning several communes or implausible in price or area: they are counted as sales and excluded from price figures. Price figures are shown only from ${D.minSales} sales.</p><p>The deduplication and outlier rules are heuristics that were not validated against an external source: read prices as indicative. One year only, so no trend across years can be read.</p><p>Source: DVF, geolocated open data (data.gouv.fr, Etalab open licence). The page holds aggregates only, no individual sale.</p>`;
+draw();
+</script>
+</body>
+</html>
