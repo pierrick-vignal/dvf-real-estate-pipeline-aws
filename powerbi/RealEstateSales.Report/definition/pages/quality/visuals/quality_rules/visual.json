@@ -3,11 +3,11 @@
   "name": "quality_rules",
   "position": {
     "x": 646,
-    "y": 474,
-    "z": 22000,
-    "height": 236,
+    "y": 416,
+    "z": 29000,
+    "height": 294,
     "width": 614,
-    "tabOrder": 22000
+    "tabOrder": 29000
   },
   "visual": {
     "visualType": "textbox",
@@ -16,6 +16,29 @@
         {
           "properties": {
             "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rules applied",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0B0B0B",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Only ordinary sales: off-plan sales, exchanges, auctions and building land are left out.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514E"
+                    }
+                  }
+                ]
+              },
               {
                 "textRuns": [
                   {
@@ -41,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Price outlier: under €300 or over €30,000 per m², or built area under 9 m².",
+                    "value": "Outlier: under €300 or over €30,000 per m², or built area under 9 m².",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
@@ -52,7 +75,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Flagged sales count in the number of sales and are excluded from every price figure.",
+                    "value": "Flagged sales count as sales and are left out of every price figure.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
@@ -63,7 +86,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "These rules are heuristics without external validation: read prices as indicative.",
+                    "value": "These rules are heuristics without external validation. Prices per m² are estimates: sale price divided by built area, land and condition not separated.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
@@ -74,7 +97,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: DVF open data (data.gouv.fr, Etalab open licence), Herault, 2024.",
+                    "value": "Source: DVF open data (data.gouv.fr, Etalab open licence), Hérault, 2024.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"

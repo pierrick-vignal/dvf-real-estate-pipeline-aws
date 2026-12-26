@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 4,
-    "z": 0,
+    "z": 7000,
     "height": 48,
     "width": 1240,
-    "tabOrder": 0
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Real-estate sales, Herault 2024",
+                    "value": "The market: real-estate sales, Hérault 2024",
                     "textStyle": {
                       "fontSize": "20pt",
                       "fontWeight": "bold",

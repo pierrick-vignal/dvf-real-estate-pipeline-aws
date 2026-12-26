@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 136,
-    "z": 4000,
+    "z": 11000,
     "height": 92,
     "width": 1240,
-    "tabOrder": 4000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -51,11 +51,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Median price per m2"
+                  "Property": "Median price per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Median price per m2",
-              "nativeQueryRef": "Median price per m2"
+              "queryRef": "Sale.Median price per m2 (estimate)",
+              "nativeQueryRef": "Median price per m2 (estimate)"
             },
             {
               "field": {

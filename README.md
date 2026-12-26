@@ -26,6 +26,17 @@ with dbt, Terraform and GitHub Actions.
 
 Costs come from measured usage, not from the AWS invoice, and projections to the whole country are estimates (see the cost report).
 
+## Power BI report: can EUR 200,000 buy a family house in the Hérault?
+
+![Power BI report](docs/img/powerbi-budget.png)
+
+In 2024, 19% of the family houses sold (972 of 5,100) went for EUR 200,000 or less, with the best odds
+inland, around Béziers and Bédarieux. The four-page report reads the star schema below; its model, DAX
+measures and pages are in [powerbi/](powerbi/README.md), and its SQL queries in
+[sql/dashboard/](sql/dashboard/). Prices per m² are estimates.
+
+A [web version](docs/dashboard.md) of the market figures opens without Power BI.
+
 ## Goal
 
 Turn the raw, messy French property transaction file (DVF) into a clean, tested, queryable
@@ -165,28 +176,6 @@ Limits: deduplication and exclusion thresholds are heuristics that were not vali
 external source; medians for communes near the 10-sale threshold are fragile; one department and
 one year only, so no trend can be read from it.
 
-## Sales dashboard
-
-[![Sales dashboard](docs/img/dashboard.png)](docs/dashboard/index.html)
-
-An interactive page on the gold tables: sales, median prices, distribution and commune ranking,
-filtered by property type, quarter and commune. It is one HTML file with no server or external
-library: download [docs/dashboard/index.html](docs/dashboard/index.html) and open it in a browser.
-Design, checks and limits: [docs/dashboard.md](docs/dashboard.md).
-
-```bash
-dvf dashboard            # reads data/dvf.duckdb, writes docs/dashboard/index.html
-make dashboard-sample    # same chain on the synthetic fixture, labelled as synthetic
-```
-
-## Power BI report
-
-![Power BI report](docs/img/powerbi-overview.png)
-
-The same gold tables feed a three-page Power BI report (overview, communes, data quality), kept in
-[powerbi/](powerbi/) as a text project (`.pbip`): star-schema model, DAX measures and report pages.
-How to open it, the measures and the checks: [docs/power-bi.md](docs/power-bi.md).
-
 ## Quick start (local, no AWS needed)
 
 ```bash
@@ -301,7 +290,7 @@ nothing is deployed automatically).
 
 | Check | Where it runs |
 |---|---|
-| `ruff check src tests`, `pytest` (13 tests, including documentation consistency and dashboard aggregates) | CI |
+| `ruff check src tests`, `pytest` (17 tests: ingestion, dashboard SQL and aggregates, documentation consistency) | CI |
 | `dbt build` on DuckDB with the synthetic fixture (5 models, 23 data tests) | CI |
 | `terraform fmt -check`, `init -backend=false`, `validate` | CI |
 | dbt on the real Herault 2024 data (DuckDB) and on Athena | By hand only |
@@ -334,7 +323,7 @@ pre-commit hooks, and `ruff` on `airflow/` and `scripts/`.
 | [docs/terraform-state-backend.md](docs/terraform-state-backend.md) | Terraform state in S3 |
 | [docs/cost-report.md](docs/cost-report.md) | Measured costs and projections |
 | [docs/dashboard.md](docs/dashboard.md) | Sales dashboard (web page): design, checks, limits |
-| [docs/power-bi.md](docs/power-bi.md) | Power BI report: setup, model, measures, checks |
+| [powerbi/README.md](powerbi/README.md) | Power BI report: question, answer, model, limits |
 | [airflow/README.md](airflow/README.md) | Local orchestration |
 
 ## Cost control
@@ -354,6 +343,7 @@ scripts/            cost report script
 docs/               decisions, data dictionary, reports
 tests/              pytest + synthetic fixture
 sql/athena/         Athena table definition and checks
+sql/dashboard/      one query per dashboard question
 .github/workflows/  CI
 ```
 

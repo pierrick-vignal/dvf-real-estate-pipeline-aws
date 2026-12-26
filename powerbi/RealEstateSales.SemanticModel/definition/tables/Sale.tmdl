@@ -47,7 +47,7 @@ table Sale
 		displayFolder: Price
 
 	/// Unflagged sales; blank under 10 priced sales
-	measure 'Lower quartile per m2' =
+	measure 'Lower quartile per m2 (estimate)' =
 			IF (
 			    [Priced sales] >= 10,
 			    CALCULATE (
@@ -61,7 +61,7 @@ table Sale
 		displayFolder: Price
 
 	/// Unflagged sales; blank under 10 priced sales
-	measure 'Median price per m2' =
+	measure 'Median price per m2 (estimate)' =
 			IF (
 			    [Priced sales] >= 10,
 			    CALCULATE (
@@ -75,7 +75,7 @@ table Sale
 		displayFolder: Price
 
 	/// Unflagged sales; blank under 10 priced sales
-	measure 'Upper quartile per m2' =
+	measure 'Upper quartile per m2 (estimate)' =
 			IF (
 			    [Priced sales] >= 10,
 			    CALCULATE (
@@ -88,11 +88,11 @@ table Sale
 		formatString: \€#,0
 		displayFolder: Price
 
-	/// Median price per m2 against the whole department, same type and period
+	/// Median price per m2 (estimate) against the whole department, same type and period
 	measure 'Gap to department median' =
 			VAR DepartmentMedian =
-			    CALCULATE ( [Median price per m2], REMOVEFILTERS ( Commune ) )
-			VAR CurrentMedian = [Median price per m2]
+			    CALCULATE ( [Median price per m2 (estimate)], REMOVEFILTERS ( Commune ) )
+			VAR CurrentMedian = [Median price per m2 (estimate)]
 			RETURN
 			    IF (
 			        NOT ISBLANK ( CurrentMedian ),
@@ -100,6 +100,80 @@ table Sale
 			    )
 		formatString: +0%;-0%;0%
 		displayFolder: Price
+
+	/// Budget chosen on the first page; 200,000 EUR by default
+	measure 'Selected budget' = SELECTEDVALUE ( Budget[Budget], 200000 )
+		formatString: \€#,0
+		displayFolder: Budget question
+
+	/// Unflagged sales of exactly one house of 80 m2 or more
+	measure 'Family houses' =
+			CALCULATE (
+			    [Unflagged sales],
+			    'Property type'[Property type] = "House",
+			    Sale[Dwelling units] = 1,
+			    Sale[Built area] >= 80
+			)
+		formatString: #,0
+		displayFolder: Budget question
+
+	/// Family houses sold at or under the budget
+	measure 'Family houses within budget' =
+			VAR MaxPrice = [Selected budget]
+			RETURN
+			    COALESCE ( CALCULATE ( [Family houses], Sale[Sale value] <= MaxPrice ), 0 )
+		formatString: #,0
+		displayFolder: Budget question
+
+	/// Share of family houses sold within the budget; blank under 20 family houses
+	measure 'Share within budget' =
+			IF (
+			    [Family houses] >= 20,
+			    DIVIDE ( [Family houses within budget], [Family houses] )
+			)
+		formatString: 0%
+		displayFolder: Budget question
+
+	/// Median sale price of family houses; blank under 20 family houses
+	measure 'Median family house price' =
+			IF (
+			    [Family houses] >= 20,
+			    CALCULATE (
+			        MEDIAN ( Sale[Sale value] ),
+			        'Property type'[Property type] = "House",
+			        Sale[Dwelling units] = 1,
+			        Sale[Built area] >= 80,
+			        Sale[Mixed use] = FALSE (),
+			        Sale[Multi-commune] = FALSE (),
+			        Sale[Price outlier] = FALSE ()
+			    )
+			)
+		formatString: \€#,0
+		displayFolder: Budget question
+
+	/// Communes where at least half of the family houses sold were within the budget
+	measure 'Communes where half fit' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Commune[Commune] ), [Share within budget] >= 0.5 )
+			)
+		formatString: #,0
+		displayFolder: Budget question
+
+	/// Commune with the highest share within the budget
+	measure 'Best commune' =
+			MAXX (
+			    TOPN ( 1, VALUES ( Commune[Commune] ), [Share within budget] ),
+			    Commune[Commune]
+			)
+		displayFolder: Budget question
+
+	/// Answer to the first-page question, in one sentence
+	measure Answer =
+			"With " & FORMAT ( [Selected budget], "\€#,0", "en-US" ) & ", "
+			    & FORMAT ( [Share within budget], "0%" ) & " of the family houses sold in 2024 were within reach ("
+			    & FORMAT ( [Family houses within budget], "#,0", "en-US" ) & " of "
+			    & FORMAT ( [Family houses], "#,0", "en-US" ) & "). Best odds: " & [Best commune] & "."
+		displayFolder: Budget question
 
 	/// Sales with at least one flag
 	measure 'Flagged sales' = [Number of sales] - [Unflagged sales]

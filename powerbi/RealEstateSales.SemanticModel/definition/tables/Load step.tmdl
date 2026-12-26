@@ -1,0 +1,45 @@
+table 'Load step'
+
+	/// Sales that remain after the step
+	measure 'Sales after step' = SUM ( 'Load step'[Sales] )
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Source lines that remain; blank once the grain is the sale
+	measure 'Lines after step' = SUM ( 'Load step'[Lines] )
+		formatString: #,0
+		displayFolder: Data quality
+
+	column 'Step order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column Step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: 'Step order'
+
+	column Lines
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: lines
+
+	column Sales
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: sales
+
+	partition 'Load step' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "quality_load_steps.parquet"))
+				in
+				    Source
+

@@ -1,54 +1,124 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "quality_slicer_type",
+  "name": "load_steps",
   "position": {
     "x": 20,
-    "y": 54,
-    "z": 17000,
-    "height": 76,
-    "width": 268,
-    "tabOrder": 17000
+    "y": 156,
+    "z": 26000,
+    "height": 250,
+    "width": 614,
+    "tabOrder": 26000
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Property type"
+                      "Entity": "Load step"
                     }
                   },
-                  "Property": "Property type"
+                  "Property": "Step"
                 }
               },
-              "queryRef": "Property type.Property type",
-              "nativeQueryRef": "Property type",
+              "queryRef": "Load step.Step",
+              "nativeQueryRef": "Step",
               "active": true
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Load step"
+                    }
+                  },
+                  "Property": "Sales after step"
+                }
+              },
+              "queryRef": "Load step.Sales after step",
+              "nativeQueryRef": "Sales after step"
+            }
+          ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Load step"
+                  }
+                },
+                "Property": "Step"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
-      "data": [
+      "categoryAxis": [
         {
           "properties": {
-            "mode": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "false"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ],
-      "header": [
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
         {
           "properties": {
             "show": {
@@ -58,10 +128,10 @@
                 }
               }
             },
-            "textSize": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "1D"
                 }
               }
             }
@@ -138,7 +208,39 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales that remain after each step'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B0B0B'"
+                    }
+                  }
                 }
               }
             }
@@ -164,7 +266,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by property type'"
+                  "Value": "'Number of sales that remain after each step'"
                 }
               }
             }
@@ -172,11 +274,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "syncGroup": {
-      "groupName": "Property type",
-      "fieldChanges": true,
-      "filterChanges": true
-    }
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,67 +1,132 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "quality_slicer_commune",
+  "name": "budget_cards",
   "position": {
-    "x": 580,
-    "y": 54,
-    "z": 19000,
-    "height": 76,
-    "width": 268,
-    "tabOrder": 19000
+    "x": 20,
+    "y": 154,
+    "z": 3000,
+    "height": 92,
+    "width": 1240,
+    "tabOrder": 3000
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Values": {
+        "Data": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Commune"
+                      "Entity": "Sale"
                     }
                   },
-                  "Property": "Commune"
+                  "Property": "Family houses"
                 }
               },
-              "queryRef": "Commune.Commune",
-              "nativeQueryRef": "Commune",
-              "active": true
+              "queryRef": "Sale.Family houses",
+              "nativeQueryRef": "Family houses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sale"
+                    }
+                  },
+                  "Property": "Family houses within budget"
+                }
+              },
+              "queryRef": "Sale.Family houses within budget",
+              "nativeQueryRef": "Family houses within budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sale"
+                    }
+                  },
+                  "Property": "Share within budget"
+                }
+              },
+              "queryRef": "Sale.Share within budget",
+              "nativeQueryRef": "Share within budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sale"
+                    }
+                  },
+                  "Property": "Median family house price"
+                }
+              },
+              "queryRef": "Sale.Median family house price",
+              "nativeQueryRef": "Median family house price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sale"
+                    }
+                  },
+                  "Property": "Communes where half fit"
+                }
+              },
+              "queryRef": "Sale.Communes where half fit",
+              "nativeQueryRef": "Communes where half fit"
             }
           ]
         }
       }
     },
     "objects": {
-      "data": [
+      "value": [
         {
           "properties": {
-            "mode": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "22D"
                 }
               }
             },
-            "textSize": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "maxTiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
                 }
               }
             }
@@ -164,7 +229,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by commune'"
+                  "Value": "'Key figures of the budget question'"
                 }
               }
             }
@@ -172,11 +237,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "syncGroup": {
-      "groupName": "Commune",
-      "fieldChanges": true,
-      "filterChanges": true
-    }
+    "drillFilterOtherVisuals": true
   }
 }

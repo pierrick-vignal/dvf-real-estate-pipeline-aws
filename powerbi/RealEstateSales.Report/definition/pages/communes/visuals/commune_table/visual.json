@@ -4,10 +4,10 @@
   "position": {
     "x": 502,
     "y": 136,
-    "z": 14000,
+    "z": 23000,
     "height": 574,
     "width": 758,
-    "tabOrder": 14000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "tableEx",
@@ -67,11 +67,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Lower quartile per m2"
+                  "Property": "Lower quartile per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Lower quartile per m2",
-              "nativeQueryRef": "Lower quartile per m2",
+              "queryRef": "Sale.Lower quartile per m2 (estimate)",
+              "nativeQueryRef": "Lower quartile per m2 (estimate)",
               "displayName": "Lower q. /m²"
             },
             {
@@ -82,11 +82,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Median price per m2"
+                  "Property": "Median price per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Median price per m2",
-              "nativeQueryRef": "Median price per m2",
+              "queryRef": "Sale.Median price per m2 (estimate)",
+              "nativeQueryRef": "Median price per m2 (estimate)",
               "displayName": "Median /m²"
             },
             {
@@ -97,11 +97,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Upper quartile per m2"
+                  "Property": "Upper quartile per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Upper quartile per m2",
-              "nativeQueryRef": "Upper quartile per m2",
+              "queryRef": "Sale.Upper quartile per m2 (estimate)",
+              "nativeQueryRef": "Upper quartile per m2 (estimate)",
               "displayName": "Upper q. /m²"
             },
             {
@@ -245,7 +245,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Prices by commune (blank under 10 sales)'"
+                  "Value": "'Prices by commune (blank under 10 sales, /m² = estimate)'"
                 }
               }
             },

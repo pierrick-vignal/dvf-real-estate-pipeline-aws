@@ -4,10 +4,10 @@
   "position": {
     "x": 646,
     "y": 238,
-    "z": 6000,
+    "z": 14000,
     "height": 226,
     "width": 614,
-    "tabOrder": 6000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "lineChart",
@@ -42,11 +42,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Median price per m2"
+                  "Property": "Median price per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Median price per m2",
-              "nativeQueryRef": "Median price per m2"
+              "queryRef": "Sale.Median price per m2 (estimate)",
+              "nativeQueryRef": "Median price per m2 (estimate)"
             }
           ]
         }
@@ -201,7 +201,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median price per m² by month'"
+                  "Value": "'Estimated median price per m² by month'"
                 }
               }
             },
@@ -252,7 +252,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median price per square metre by month'"
+                  "Value": "'Estimated median price per square metre by month'"
                 }
               }
             }

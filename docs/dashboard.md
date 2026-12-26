@@ -1,7 +1,9 @@
-# Sales dashboard
+# Sales dashboard (web page)
 
 [dashboard/index.html](dashboard/index.html) is an interactive page on the gold star schema
 (Herault, 2024). Download it and open it in a browser: GitHub shows the source, not the page.
+
+![Web dashboard](img/dashboard.png)
 
 ## How it is built
 
@@ -27,7 +29,7 @@ The command reads the local DuckDB file, not Athena.
 
 One year of one department, updated by hand, does not justify a server. With several teams
 asking their own questions, a BI tool on Athena would be the better choice. The same figures also
-exist as a [Power BI report](power-bi.md), which can be explored and changed without code.
+exist as a [Power BI report](../powerbi/README.md), which can be explored and changed without code.
 
 ## Definitions
 

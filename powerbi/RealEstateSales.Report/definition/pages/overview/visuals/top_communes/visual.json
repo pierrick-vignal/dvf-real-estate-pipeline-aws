@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 474,
-    "z": 7000,
+    "z": 15000,
     "height": 236,
     "width": 614,
-    "tabOrder": 7000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -42,11 +42,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Median price per m2"
+                  "Property": "Median price per m2 (estimate)"
                 }
               },
-              "queryRef": "Sale.Median price per m2",
-              "nativeQueryRef": "Median price per m2"
+              "queryRef": "Sale.Median price per m2 (estimate)",
+              "nativeQueryRef": "Median price per m2 (estimate)"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Sale"
                   }
                 },
-                "Property": "Median price per m2"
+                "Property": "Median price per m2 (estimate)"
               }
             },
             "direction": "Descending"
@@ -215,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Highest median price per m²'"
+                  "Value": "'Highest estimated median price per m²'"
                 }
               }
             },
@@ -266,7 +266,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seven communes with the highest median price per square metre'"
+                  "Value": "'Seven communes with the highest estimated median price per square metre'"
                 }
               }
             }
@@ -279,7 +279,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "top_communes",
+        "name": "top_median_price_per_m2_estimate",
         "field": {
           "Column": {
             "Expression": {
@@ -335,7 +335,7 @@
                                 "Source": "s"
                               }
                             },
-                            "Property": "Median price per m2"
+                            "Property": "Median price per m2 (estimate)"
                           }
                         }
                       }

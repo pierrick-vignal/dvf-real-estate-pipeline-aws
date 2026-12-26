@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 4,
-    "z": 16000,
+    "z": 24000,
     "height": 48,
     "width": 1240,
-    "tabOrder": 16000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Data quality: what the price figures leave out",
+                    "value": "Data quality: what is left out, what is missing, and why",
                     "textStyle": {
                       "fontSize": "20pt",
                       "fontWeight": "bold",

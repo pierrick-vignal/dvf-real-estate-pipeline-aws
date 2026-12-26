@@ -8,10 +8,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataFolder","Sale","Date","Commune","Property type"]
+annotation PBI_QueryOrder = ["DataFolder","Sale","Date","Commune","Property type","Load step","Missing value"]
 
 ref table Sale
 ref table Date
 ref table Commune
 ref table 'Property type'
+ref table Budget
+ref table 'Load step'
+ref table 'Missing value'
 

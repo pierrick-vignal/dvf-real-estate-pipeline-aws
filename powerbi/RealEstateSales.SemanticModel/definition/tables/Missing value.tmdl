@@ -1,0 +1,52 @@
+table 'Missing value'
+
+	/// Source lines without a value
+	measure 'Missing lines' = SUM ( 'Missing value'[Missing] )
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Share of the checked lines without a value
+	measure 'Missing share' = DIVIDE ( [Missing lines], SUM ( 'Missing value'[Lines checked] ) )
+		formatString: 0.0%
+		displayFolder: Data quality
+
+	column 'Field order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: field_order
+
+	column Field
+		dataType: string
+		summarizeBy: none
+		sourceColumn: field
+		sortByColumn: 'Field order'
+
+	column 'Lines checked'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: lines_checked
+
+	column Missing
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: missing_lines
+
+	column 'What the model does'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: handling
+
+	partition 'Missing value' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "quality_missing_values.parquet"))
+				in
+				    Source
+

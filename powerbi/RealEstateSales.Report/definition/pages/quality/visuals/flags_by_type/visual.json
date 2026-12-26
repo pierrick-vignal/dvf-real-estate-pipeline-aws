@@ -3,11 +3,11 @@
   "name": "flags_by_type",
   "position": {
     "x": 20,
-    "y": 238,
-    "z": 21000,
-    "height": 226,
-    "width": 1240,
-    "tabOrder": 21000
+    "y": 416,
+    "z": 28000,
+    "height": 294,
+    "width": 614,
+    "tabOrder": 28000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Property type.Property type",
-              "nativeQueryRef": "Property type"
+              "nativeQueryRef": "Property type",
+              "displayName": "Type"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Sale.Number of sales",
-              "nativeQueryRef": "Number of sales"
+              "nativeQueryRef": "Number of sales",
+              "displayName": "Sales"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Sale.Mixed use sales",
-              "nativeQueryRef": "Mixed use sales"
+              "nativeQueryRef": "Mixed use sales",
+              "displayName": "Mixed use"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Sale.Multi-commune sales",
-              "nativeQueryRef": "Multi-commune sales"
+              "nativeQueryRef": "Multi-commune sales",
+              "displayName": "Multi-commune"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Sale.Price outlier sales",
-              "nativeQueryRef": "Price outlier sales"
+              "nativeQueryRef": "Price outlier sales",
+              "displayName": "Outlier"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Sale.Flagged sales",
-              "nativeQueryRef": "Flagged sales"
+              "nativeQueryRef": "Flagged sales",
+              "displayName": "Flagged"
             },
             {
               "field": {
@@ -111,10 +117,29 @@
                 }
               },
               "queryRef": "Sale.Flagged share",
-              "nativeQueryRef": "Flagged share"
+              "nativeQueryRef": "Flagged share",
+              "displayName": "Share"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Sale"
+                  }
+                },
+                "Property": "Number of sales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -221,7 +246,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Flags by property type (a sale can carry several)'"
+                  "Value": "'Flagged sales by property type (a sale can break several rules)'"
                 }
               }
             },

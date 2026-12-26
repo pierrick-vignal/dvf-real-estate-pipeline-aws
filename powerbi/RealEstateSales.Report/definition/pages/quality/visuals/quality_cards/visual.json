@@ -3,11 +3,11 @@
   "name": "quality_cards",
   "position": {
     "x": 20,
-    "y": 136,
-    "z": 20000,
+    "y": 54,
+    "z": 25000,
     "height": 92,
     "width": 1240,
-    "tabOrder": 20000
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "cardVisual",

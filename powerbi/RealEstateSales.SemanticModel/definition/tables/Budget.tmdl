@@ -1,0 +1,12 @@
+table Budget
+
+	column Budget
+		dataType: int64
+		formatString: \€#,0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Budget = calculated
+		mode: import
+		source = GENERATESERIES ( 100000, 500000, 50000 )
+
