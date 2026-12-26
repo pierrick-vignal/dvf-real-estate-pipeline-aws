@@ -179,6 +179,14 @@ dvf dashboard            # reads data/dvf.duckdb, writes docs/dashboard/index.ht
 make dashboard-sample    # same chain on the synthetic fixture, labelled as synthetic
 ```
 
+## Power BI report
+
+![Power BI report](docs/img/powerbi-overview.png)
+
+The same gold tables feed a three-page Power BI report (overview, communes, data quality), kept in
+[powerbi/](powerbi/) as a text project (`.pbip`): star-schema model, DAX measures and report pages.
+How to open it, the measures and the checks: [docs/power-bi.md](docs/power-bi.md).
+
 ## Quick start (local, no AWS needed)
 
 ```bash
@@ -293,7 +301,7 @@ nothing is deployed automatically).
 
 | Check | Where it runs |
 |---|---|
-| `ruff check src tests`, `pytest` (12 tests, including documentation consistency and dashboard aggregates) | CI |
+| `ruff check src tests`, `pytest` (13 tests, including documentation consistency and dashboard aggregates) | CI |
 | `dbt build` on DuckDB with the synthetic fixture (5 models, 23 data tests) | CI |
 | `terraform fmt -check`, `init -backend=false`, `validate` | CI |
 | dbt on the real Herault 2024 data (DuckDB) and on Athena | By hand only |
@@ -325,7 +333,8 @@ pre-commit hooks, and `ruff` on `airflow/` and `scripts/`.
 | [docs/dbt-on-athena.md](docs/dbt-on-athena.md) | Running dbt on Athena |
 | [docs/terraform-state-backend.md](docs/terraform-state-backend.md) | Terraform state in S3 |
 | [docs/cost-report.md](docs/cost-report.md) | Measured costs and projections |
-| [docs/dashboard.md](docs/dashboard.md) | Sales dashboard: design, checks, limits |
+| [docs/dashboard.md](docs/dashboard.md) | Sales dashboard (web page): design, checks, limits |
+| [docs/power-bi.md](docs/power-bi.md) | Power BI report: setup, model, measures, checks |
 | [airflow/README.md](airflow/README.md) | Local orchestration |
 
 ## Cost control
@@ -339,6 +348,7 @@ does not block spending. Deploying is a manual step (see [terraform/README.md](t
 src/dvf_pipeline/   download, CSV -> Parquet, dashboard export
 dbt/                staging + marts (DuckDB and Athena profiles)
 terraform/          S3, Glue database, Athena workgroup, budget
+powerbi/            Power BI project (model and report)
 airflow/            local Airflow (Docker) DAG
 scripts/            cost report script
 docs/               decisions, data dictionary, reports

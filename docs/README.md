@@ -7,6 +7,7 @@
 | [terraform-state-backend.md](terraform-state-backend.md) | Bootstrap of the S3 state bucket and how to use the backend |
 | [../sql/athena/03_analysis.sql](../sql/athena/03_analysis.sql), [data/](data/), [img/](img/) | Example analysis queries, their result tables and charts (shown in the README) |
 | [dashboard.md](dashboard.md) | Sales dashboard: design, figures, checks and limits |
+| [power-bi.md](power-bi.md) | Power BI report on the gold tables: setup, model, DAX measures and checks |
 | [cost-report.md](cost-report.md) | Measured Athena and S3 usage, projections (estimates), cost levers |
 | [../airflow/README.md](../airflow/README.md) | Local Airflow DAG, targets, what was tested |
 | [../terraform/README.md](../terraform/README.md) | Terraform resources and deployment steps |

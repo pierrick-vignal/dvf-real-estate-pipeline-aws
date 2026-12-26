@@ -266,7 +266,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Eight communes with the highest median price per square metre'"
+                  "Value": "'Seven communes with the highest median price per square metre'"
                 }
               }
             }
@@ -340,7 +340,7 @@
                         }
                       }
                     ],
-                    "Top": 8
+                    "Top": 7
                   }
                 }
               },

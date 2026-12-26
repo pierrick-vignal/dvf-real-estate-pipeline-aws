@@ -26,7 +26,8 @@ The command reads the local DuckDB file, not Athena.
 | Ad hoc questions, access rights, alerts | No | Yes |
 
 One year of one department, updated by hand, does not justify a server. With several teams
-asking their own questions, a BI tool on Athena would be the better choice.
+asking their own questions, a BI tool on Athena would be the better choice. The same figures also
+exist as a [Power BI report](power-bi.md), which can be explored and changed without code.
 
 ## Definitions
 
