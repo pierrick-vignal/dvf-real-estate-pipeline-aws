@@ -49,7 +49,8 @@ Run by hand in Power BI Desktop 2.161, not in CI:
   636 flagged, 18,602 priced, 340 communes, a median price of 141,000 EUR, and 2,174, 3,157 and
   4,154 EUR per m2 for the quartiles and the median.
 - By type: 8,305 houses at 2,945 EUR per m2 and 10,857 apartments at 3,316 EUR per m2.
-- Microsoft's report validator returned no error and no warning before the last layout changes.
+- Microsoft's report validator returns no error and no warning.
+- Not checked on screen: the synchronisation of the three filters across pages.
 
 ## Limits
 
