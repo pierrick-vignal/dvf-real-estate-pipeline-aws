@@ -1,0 +1,26 @@
+table Commune
+
+	column 'Commune code'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: commune_code
+
+	column Commune
+		dataType: string
+		summarizeBy: none
+		sourceColumn: commune_name
+
+	column Department
+		dataType: string
+		summarizeBy: none
+		sourceColumn: department_code
+
+	partition Commune = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_commune.parquet"))
+				in
+				    Source
+

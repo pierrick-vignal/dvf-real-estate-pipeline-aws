@@ -3,6 +3,7 @@ import duckdb
 import pytest
 
 from dvf_pipeline.dashboard import MIN_SALES, build_payload, render
+from dvf_pipeline.export import export_gold
 
 
 @pytest.fixture
@@ -57,3 +58,18 @@ def test_render_embeds_data_and_cannot_be_broken_by_a_name(gold):
     html = render(payload, synthetic=True)
     assert "__DATA__" not in html and "</script><b>" not in html
     assert '"synthetic":true' in html
+
+
+def test_export_gold_drops_the_sale_identifier(tmp_path):
+    db = tmp_path / "gold.duckdb"
+    con = duckdb.connect(str(db))
+    con.execute("create table fact_sale as select 'S1' sale_id, 20240115 date_key, "
+                "1::hugeint dwelling_units")
+    for table in ("dim_date", "dim_commune", "dim_property_type"):
+        con.execute(f"create table {table} as select 1 as k")
+    con.close()
+    paths = export_gold(db, tmp_path / "out")
+    assert [p.stem for p in paths] == ["fact_sale", "dim_date", "dim_commune", "dim_property_type"]
+    columns = duckdb.sql(f"describe select * from read_parquet('{paths[0]}')").fetchall()
+    assert [(c[0], c[1]) for c in columns] == [("date_key", "INTEGER"),
+                                               ("dwelling_units", "INTEGER")]

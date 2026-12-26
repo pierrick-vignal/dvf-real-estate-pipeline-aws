@@ -1,0 +1,14 @@
+{
+  "name": "SalesTheme.json",
+  "dataColors": [
+    "#2A78D6",
+    "#EB6834",
+    "#1BAF7A",
+    "#EDA100",
+    "#E87BA4",
+    "#008300"
+  ],
+  "foreground": "#0B0B0B",
+  "background": "#FFFFFF",
+  "tableAccent": "#2A78D6"
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 from .bronze import csv_to_bronze
 from .dashboard import build_dashboard
 from .download import download
+from .export import export_gold
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -28,11 +29,17 @@ def main(argv: list[str] | None = None) -> None:
     h.add_argument("--out", type=Path, default=Path("docs/dashboard/index.html"))
     h.add_argument("--synthetic", action="store_true", help="label the page as synthetic data")
 
+    e = sub.add_parser("export-gold", help="export the gold tables to Parquet for Power BI")
+    e.add_argument("--db", type=Path, default=Path("data/dvf.duckdb"))
+    e.add_argument("--out", type=Path, default=Path("data/powerbi"))
+
     args = p.parse_args(argv)
     if args.cmd == "download":
         print(download(args.year, args.department, args.dest))
     elif args.cmd == "bronze":
         print(csv_to_bronze(args.input, args.out, args.year, args.department))
+    elif args.cmd == "export-gold":
+        print(*export_gold(args.db, args.out), sep="\n")
     else:
         print(build_dashboard(args.db, args.out, args.synthetic))
 

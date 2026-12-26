@@ -1,0 +1,12 @@
+relationship 18ca19cc-c00e-5823-8a00-bf00c5434060
+	fromColumn: Sale.'Date key'
+	toColumn: Date.'Date key'
+
+relationship 46eecdfc-50d6-56ec-bd1b-aaa6a9f4c7e1
+	fromColumn: Sale.'Commune code'
+	toColumn: Commune.'Commune code'
+
+relationship 7ece57de-6633-5395-af6b-d0b7db995e57
+	fromColumn: Sale.'Property type key'
+	toColumn: 'Property type'.'Property type key'
+

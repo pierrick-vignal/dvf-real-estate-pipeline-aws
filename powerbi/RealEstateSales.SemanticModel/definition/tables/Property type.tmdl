@@ -1,0 +1,22 @@
+table 'Property type'
+
+	column 'Property type key'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: property_type_key
+
+	column 'Property type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: property_type_label
+
+	partition 'Property type' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_property_type.parquet"))
+				in
+				    Source
+

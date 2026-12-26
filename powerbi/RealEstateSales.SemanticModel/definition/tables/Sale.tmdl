@@ -1,0 +1,204 @@
+table Sale
+
+	/// All sales, flagged ones included
+	measure 'Number of sales' = COUNTROWS ( Sale )
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Communes with at least one sale in the selection
+	measure 'Communes with sales' = DISTINCTCOUNT ( Sale[Commune code] )
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Sales used in price figures
+	measure 'Unflagged sales' =
+			CALCULATE (
+			    [Number of sales],
+			    Sale[Mixed use] = FALSE (),
+			    Sale[Multi-commune] = FALSE (),
+			    Sale[Price outlier] = FALSE ()
+			)
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Unflagged sales that have a price per m2 (dwellings only)
+	measure 'Priced sales' =
+			CALCULATE (
+			    COUNT ( Sale[Price per m2] ),
+			    Sale[Mixed use] = FALSE (),
+			    Sale[Multi-commune] = FALSE (),
+			    Sale[Price outlier] = FALSE ()
+			)
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Unflagged sales; blank under 10 sales
+	measure 'Median sale price' =
+			IF (
+			    [Unflagged sales] >= 10,
+			    CALCULATE (
+			        MEDIAN ( Sale[Sale value] ),
+			        Sale[Mixed use] = FALSE (),
+			        Sale[Multi-commune] = FALSE (),
+			        Sale[Price outlier] = FALSE ()
+			    )
+			)
+		formatString: \€#,0
+		displayFolder: Price
+
+	/// Unflagged sales; blank under 10 priced sales
+	measure 'Lower quartile per m2' =
+			IF (
+			    [Priced sales] >= 10,
+			    CALCULATE (
+			        PERCENTILE.INC ( Sale[Price per m2], 0.25 ),
+			        Sale[Mixed use] = FALSE (),
+			        Sale[Multi-commune] = FALSE (),
+			        Sale[Price outlier] = FALSE ()
+			    )
+			)
+		formatString: \€#,0
+		displayFolder: Price
+
+	/// Unflagged sales; blank under 10 priced sales
+	measure 'Median price per m2' =
+			IF (
+			    [Priced sales] >= 10,
+			    CALCULATE (
+			        PERCENTILE.INC ( Sale[Price per m2], 0.5 ),
+			        Sale[Mixed use] = FALSE (),
+			        Sale[Multi-commune] = FALSE (),
+			        Sale[Price outlier] = FALSE ()
+			    )
+			)
+		formatString: \€#,0
+		displayFolder: Price
+
+	/// Unflagged sales; blank under 10 priced sales
+	measure 'Upper quartile per m2' =
+			IF (
+			    [Priced sales] >= 10,
+			    CALCULATE (
+			        PERCENTILE.INC ( Sale[Price per m2], 0.75 ),
+			        Sale[Mixed use] = FALSE (),
+			        Sale[Multi-commune] = FALSE (),
+			        Sale[Price outlier] = FALSE ()
+			    )
+			)
+		formatString: \€#,0
+		displayFolder: Price
+
+	/// Median price per m2 against the whole department, same type and period
+	measure 'Gap to department median' =
+			VAR DepartmentMedian =
+			    CALCULATE ( [Median price per m2], REMOVEFILTERS ( Commune ) )
+			VAR CurrentMedian = [Median price per m2]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentMedian ),
+			        DIVIDE ( CurrentMedian - DepartmentMedian, DepartmentMedian )
+			    )
+		formatString: +0%;-0%;0%
+		displayFolder: Price
+
+	/// Sales with at least one flag
+	measure 'Flagged sales' = [Number of sales] - [Unflagged sales]
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Share of sales excluded from price figures
+	measure 'Flagged share' = DIVIDE ( [Flagged sales], [Number of sales] )
+		formatString: 0.0%
+		displayFolder: Data quality
+
+	/// Dwelling and commercial premises in one sale
+	measure 'Mixed use sales' = CALCULATE ( [Number of sales], Sale[Mixed use] = TRUE () )
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Sale spanning several communes
+	measure 'Multi-commune sales' = CALCULATE ( [Number of sales], Sale[Multi-commune] = TRUE () )
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Implausible price per m2 or built area
+	measure 'Price outlier sales' = CALCULATE ( [Number of sales], Sale[Price outlier] = TRUE () )
+		formatString: #,0
+		displayFolder: Data quality
+
+	column 'Price per m2 bin' = IF ( NOT ISBLANK ( Sale[Price per m2] ), MIN ( FLOOR ( Sale[Price per m2], 250 ), 8000 ) )
+		dataType: double
+		formatString: \€#,0
+		summarizeBy: none
+
+	column 'Date key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Commune code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: commune_code
+
+	column 'Property type key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: property_type_key
+
+	column 'Sale value'
+		dataType: decimal
+		formatString: \€#,0
+		summarizeBy: none
+		sourceColumn: sale_value_eur
+
+	column 'Built area'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: built_area_m2
+
+	column 'Dwelling units'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: dwelling_units
+
+	column 'Land area'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: land_area_m2
+
+	column 'Price per m2'
+		dataType: double
+		formatString: \€#,0
+		summarizeBy: none
+		sourceColumn: price_per_m2
+
+	column 'Mixed use'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_mixed_use
+
+	column 'Multi-commune'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_multi_commune
+
+	column 'Price outlier'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_price_outlier
+
+	partition Sale = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_sale.parquet"))
+				in
+				    Source
+

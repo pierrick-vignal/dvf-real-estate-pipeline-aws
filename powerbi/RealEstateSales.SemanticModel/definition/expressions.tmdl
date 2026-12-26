@@ -1,0 +1,5 @@
+/// Folder that holds the Parquet files written by `dvf export-gold`, with a final backslash
+expression DataFolder = "C:\data\dvf-gold\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+
