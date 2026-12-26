@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 238,
-    "z": 20000,
-    "height": 220,
-    "width": 760,
-    "tabOrder": 20000
+    "z": 21000,
+    "height": 226,
+    "width": 1240,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "tableEx",
@@ -117,6 +117,34 @@
         }
       }
     },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -219,6 +247,19 @@
                       "Value": "'#0B0B0B'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

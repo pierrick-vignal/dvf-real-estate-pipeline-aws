@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "commune_table",
   "position": {
-    "x": 592,
+    "x": 502,
     "y": 136,
     "z": 14000,
     "height": 574,
-    "width": 668,
+    "width": 758,
     "tabOrder": 14000
   },
   "visual": {
@@ -41,7 +41,8 @@
                 }
               },
               "queryRef": "Sale.Number of sales",
-              "nativeQueryRef": "Number of sales"
+              "nativeQueryRef": "Number of sales",
+              "displayName": "Sales"
             },
             {
               "field": {
@@ -55,7 +56,8 @@
                 }
               },
               "queryRef": "Sale.Median sale price",
-              "nativeQueryRef": "Median sale price"
+              "nativeQueryRef": "Median sale price",
+              "displayName": "Median price"
             },
             {
               "field": {
@@ -69,7 +71,8 @@
                 }
               },
               "queryRef": "Sale.Lower quartile per m2",
-              "nativeQueryRef": "Lower quartile per m2"
+              "nativeQueryRef": "Lower quartile per m2",
+              "displayName": "Lower q. /m²"
             },
             {
               "field": {
@@ -83,7 +86,8 @@
                 }
               },
               "queryRef": "Sale.Median price per m2",
-              "nativeQueryRef": "Median price per m2"
+              "nativeQueryRef": "Median price per m2",
+              "displayName": "Median /m²"
             },
             {
               "field": {
@@ -97,7 +101,8 @@
                 }
               },
               "queryRef": "Sale.Upper quartile per m2",
-              "nativeQueryRef": "Upper quartile per m2"
+              "nativeQueryRef": "Upper quartile per m2",
+              "displayName": "Upper q. /m²"
             },
             {
               "field": {
@@ -111,7 +116,8 @@
                 }
               },
               "queryRef": "Sale.Gap to department median",
-              "nativeQueryRef": "Gap to department median"
+              "nativeQueryRef": "Gap to department median",
+              "displayName": "vs dept."
             }
           ]
         }
@@ -134,6 +140,34 @@
         ],
         "isDefaultSort": false
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "background": [
@@ -237,6 +271,19 @@
                       "Value": "'#0B0B0B'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

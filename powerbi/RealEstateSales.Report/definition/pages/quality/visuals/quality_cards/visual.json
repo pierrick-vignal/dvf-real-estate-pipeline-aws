@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 136,
-    "z": 19000,
+    "z": 20000,
     "height": 92,
     "width": 1240,
-    "tabOrder": 19000
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -184,6 +184,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

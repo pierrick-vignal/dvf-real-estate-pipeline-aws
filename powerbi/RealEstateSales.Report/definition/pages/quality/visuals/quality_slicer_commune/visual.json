@@ -4,10 +4,10 @@
   "position": {
     "x": 580,
     "y": 54,
-    "z": 18000,
+    "z": 19000,
     "height": 76,
     "width": 268,
-    "tabOrder": 18000
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "slicer",
@@ -133,6 +133,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

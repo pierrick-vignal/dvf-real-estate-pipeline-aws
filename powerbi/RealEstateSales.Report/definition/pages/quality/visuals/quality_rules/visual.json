@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "quality_rules",
   "position": {
-    "x": 20,
+    "x": 646,
     "y": 474,
-    "z": 21000,
-    "height": 230,
-    "width": 1240,
-    "tabOrder": 21000
+    "z": 22000,
+    "height": 236,
+    "width": 614,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "textbox",

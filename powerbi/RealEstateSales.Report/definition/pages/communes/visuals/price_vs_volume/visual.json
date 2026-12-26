@@ -6,7 +6,7 @@
     "y": 136,
     "z": 13000,
     "height": 574,
-    "width": 560,
+    "width": 470,
     "tabOrder": 13000
   },
   "visual": {
@@ -214,6 +214,19 @@
                       "Value": "'#0B0B0B'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
