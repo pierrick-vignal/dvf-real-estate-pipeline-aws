@@ -1,7 +1,7 @@
 # Running the dbt models on Athena
 
 Status: the models run on both DuckDB (local, CI) and Athena. The DuckDB run is tested in
-CI. The Athena run was done by hand from CloudShell on 2026-11-29 (28 of 28 tests pass,
+CI. The Athena run was done by hand from CloudShell on 2026-11-29 (5 models and 23 data tests pass,
 `fact_sale` = 26,652 rows, same flag counts as local). It is not automated in CI.
 
 ## What changed to make the SQL portable
@@ -39,7 +39,7 @@ four marts as Parquet tables under `s3://<lake-bucket>/gold/`. The staging view 
 
 ## Checks after the first run
 
-1. `dbt build` passes (28 tests locally, the same on Athena).
+1. `dbt build` passes (5 models and 23 data tests locally, the same on Athena).
 2. `select count(*) from dvf_gold.fact_sale` returns 26,652 (local DuckDB run, Herault 2024).
 3. Flag counts match the local run: mixed use 361, multi-commune 105, price outlier 194.
 4. Record the bytes scanned per query and the run time in [cost-report.md](cost-report.md).

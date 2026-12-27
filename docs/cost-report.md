@@ -63,7 +63,7 @@ The dbt gold tables used to live under the workgroup's enforced result location
 location. The fix was to set `enforce_workgroup_configuration = false` on the workgroup
 (Terraform, 1 in-place change): the `s3_data_dir` of the dbt profile is now honoured, and
 `dvf_gold.fact_sale` is at `s3://<lake>/gold/dvf_gold/fact_sale` (checked in the Glue catalog;
-`dbt build` 28/28 PASS, 26,652 rows). The per-query scan cap (1 GiB) is unchanged. Query
+`dbt build` 28/28 PASS: 5 models and 23 data tests, 26,652 rows). The per-query scan cap (1 GiB) is unchanged. Query
 results still go to `athena-results/queries/` and expire after 7 days.
 
 Trade-off: the workgroup no longer forces its result location on clients; a client that sets

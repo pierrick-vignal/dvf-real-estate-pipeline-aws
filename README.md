@@ -36,7 +36,7 @@ question, market, communes and data quality. Details:
 | Raw lines, distinct transactions | 69,651 lines, 29,565 transactions |
 | Sales kept in `fact_sale` | 26,652 |
 | Sales flagged as atypical and left out of price figures | 636 |
-| dbt models and tests, on DuckDB and on Athena | 28 of 28 pass |
+| dbt models and tests, on DuckDB and on Athena | 5 models and 23 data tests pass |
 | Athena usage (120 queries, measured on 2026-12-08) | about 13 MB scanned, about 0.006 USD |
 
 The main trap in this file: the total price is repeated on every line of a sale. Lines are therefore

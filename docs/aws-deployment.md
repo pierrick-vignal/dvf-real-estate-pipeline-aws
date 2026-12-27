@@ -27,7 +27,7 @@ region is passed as a variable: `-var region=eu-north-1`.
 ## Gold layer: dbt on Athena
 
 `dbt build --target athena`, run from CloudShell in `eu-north-1`: 4 tables and 1 view built,
-28 of 28 tests pass. Results match the local DuckDB run:
+5 models and 23 data tests pass. Results match the local DuckDB run:
 
 | Check | Local | Athena |
 |---|---|---|

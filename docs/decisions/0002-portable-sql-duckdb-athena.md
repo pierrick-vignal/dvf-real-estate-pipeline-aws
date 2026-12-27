@@ -6,7 +6,7 @@ date key, and the bronze relation (Parquet files on DuckDB, the Glue table `dvf_
 Athena). The profile is chosen with `--target` (`local` by default, `athena`).
 
 **Why.** Every change can be tested in CI without an AWS account, and the same models were then
-run on Athena (28 of 28 tests pass on both).
+run on Athena (5 models and 23 data tests pass on both).
 
 **Cost.** Engine-specific SQL cannot be used directly in the models; new features need a macro
 or a check on both engines. Athena is not run in CI.

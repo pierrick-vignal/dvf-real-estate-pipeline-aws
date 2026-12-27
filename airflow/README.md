@@ -31,7 +31,7 @@ bucket, workgroup and database are constants at the top of the DAG (single-accou
 
 - DAG import and `repair_table` and `dbt_build_athena` run as single tasks
   (`airflow tasks test`) against the existing bronze data on S3 for department 34, 2024:
-  `dbt build` 28/28 PASS, 26,652 rows in `dvf_gold.fact_sale`.
+  `dbt build` 28/28 PASS (5 models and 23 data tests), 26,652 rows in `dvf_gold.fact_sale`.
 - `bronze` and `dbt_build_local` on the synthetic fixture.
 - `download` run on its own for department 34, 2024: 69,651 rows, 29,565 sales.
 
