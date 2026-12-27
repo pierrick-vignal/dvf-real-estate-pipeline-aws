@@ -5,7 +5,7 @@
     "x": 646,
     "y": 156,
     "z": 27000,
-    "height": 250,
+    "height": 290,
     "width": 614,
     "tabOrder": 27000
   },
@@ -115,6 +115,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

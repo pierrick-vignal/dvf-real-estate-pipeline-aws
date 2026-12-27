@@ -152,10 +152,10 @@ table Sale
 		displayFolder: Budget question
 
 	/// Communes where at least half of the family houses sold were within the budget
-	measure 'Communes where half fit' =
+	measure 'Communes at 50% or more' =
 			COUNTROWS (
 			    FILTER ( VALUES ( Commune[Commune] ), [Share within budget] >= 0.5 )
-			)
+			) + 0
 		formatString: #,0
 		displayFolder: Budget question
 
@@ -170,9 +170,7 @@ table Sale
 	/// Answer to the first-page question, in one sentence
 	measure Answer =
 			"With " & FORMAT ( [Selected budget], "\€#,0", "en-US" ) & ", "
-			    & FORMAT ( [Share within budget], "0%" ) & " of the family houses sold in 2024 were within reach ("
-			    & FORMAT ( [Family houses within budget], "#,0", "en-US" ) & " of "
-			    & FORMAT ( [Family houses], "#,0", "en-US" ) & "). Best odds: " & [Best commune] & "."
+			    & FORMAT ( [Share within budget], "0%" ) & " of the family houses sold in 2024 were within reach. Best odds: " & [Best commune] & "."
 		displayFolder: Budget question
 
 	/// Sales with at least one flag

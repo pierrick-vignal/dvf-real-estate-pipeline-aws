@@ -79,11 +79,11 @@
                       "Entity": "Sale"
                     }
                   },
-                  "Property": "Communes where half fit"
+                  "Property": "Communes at 50% or more"
                 }
               },
-              "queryRef": "Sale.Communes where half fit",
-              "nativeQueryRef": "Communes where half fit"
+              "queryRef": "Sale.Communes at 50% or more",
+              "nativeQueryRef": "Communes at 50% or more"
             }
           ]
         }
