@@ -18,9 +18,9 @@ flowchart LR
 type, period and commune. The page selects and draws those results; it computes no statistic.
 The command reads the local DuckDB file, not Athena.
 
-## Why a static page and not Metabase or Superset
+## Why a static page
 
-| Criterion | Static page | Metabase / Superset |
+| Criterion | Static page | BI server |
 |---|---|---|
 | Hosting | None, one file | A server and its database to run |
 | Reader | Opens it in a browser | Needs access to a running instance |

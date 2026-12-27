@@ -42,7 +42,7 @@ four marts as Parquet tables under `s3://<lake-bucket>/gold/`. The staging view 
 1. `dbt build` passes (28 tests locally, the same on Athena).
 2. `select count(*) from dvf_gold.fact_sale` returns 26,652 (local DuckDB run, Herault 2024).
 3. Flag counts match the local run: mixed use 361, multi-commune 105, price outlier 194.
-4. Record the bytes scanned per query and the run time in the README.
+4. Record the bytes scanned per query and the run time in [cost-report.md](cost-report.md).
 
 If a count differs, the likely causes are a SQL dialect difference (for example integer
 division or null ordering) or a different bronze file; compare `stg_dvf` first.

@@ -3,9 +3,11 @@
 | Document | What it covers |
 |---|---|
 | [data-dictionary.md](data-dictionary.md) | Columns of `fact_sale` and the three dimensions: type, meaning, rule |
+| [data-findings.md](data-findings.md) | Volumes, excluded sales, defects found in the source and rules applied |
+| [aws-deployment.md](aws-deployment.md) | What was deployed on AWS and how it compares with the local run |
 | [dbt-on-athena.md](dbt-on-athena.md) | How the dbt models run on Athena and what was verified |
 | [terraform-state-backend.md](terraform-state-backend.md) | Bootstrap of the S3 state bucket and how to use the backend |
-| [../sql/athena/03_analysis.sql](../sql/athena/03_analysis.sql), [data/](data/), [img/](img/) | Example analysis queries, their result tables and charts (shown in the README) |
+| [../sql/athena/03_analysis.sql](../sql/athena/03_analysis.sql), [data/](data/), [img/](img/) | Example analysis queries, their result tables and charts |
 | [dashboard.md](dashboard.md) | Sales dashboard: design, figures, checks and limits |
 | [../powerbi/README.md](../powerbi/README.md) | Power BI report on the gold tables: question, answer, model and limits |
 | [cost-report.md](cost-report.md) | Measured Athena and S3 usage, projections (estimates), cost levers |
