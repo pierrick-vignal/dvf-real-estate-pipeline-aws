@@ -54,18 +54,7 @@ These prices per m² are estimates: sale price divided by built area.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[data.gouv.fr<br/>DVF CSV] -->|dvf download| B[Raw CSV.gz<br/>local]
-    B -->|dvf bronze| C[Bronze Parquet<br/>year / department]
-    C -->|upload_bronze| D[(S3 lake<br/>bronze/)]
-    D -->|Glue table + MSCK REPAIR| E[Athena]
-    E -->|dbt build| F[(Gold star schema<br/>S3 gold/)]
-    C -->|dbt build, DuckDB| G[(Local DuckDB)]
-    H[Airflow DAG<br/>local Docker] -.->|orchestrates| B
-    I[Terraform<br/>S3, Glue, Athena, budget] -.->|provisions| D
-    J[GitHub Actions<br/>lint, tests, dbt, terraform validate] -.-> C
-```
+![Pipeline architecture: local chain, AWS chain and tools](docs/img/architecture.svg)
 
 | Step | What it does | Local | On AWS |
 |---|---|---|---|
@@ -84,42 +73,7 @@ in S3. The deployment steps and the checks against the local run are in
 
 One row of `fact_sale` is one sale. The three flags mark sales to exclude from price analyses.
 
-```mermaid
-erDiagram
-    dim_date ||--o{ fact_sale : "date_key"
-    dim_commune ||--o{ fact_sale : "commune_code"
-    dim_property_type ||--o{ fact_sale : "property_type_key"
-    fact_sale {
-        string sale_id PK
-        int date_key FK
-        string commune_code FK
-        string property_type_key FK
-        number sale_value_eur
-        number built_area_m2
-        int dwelling_units
-        number land_area_m2
-        number price_per_m2
-        boolean is_mixed_use
-        boolean is_multi_commune
-        boolean is_price_outlier
-    }
-    dim_date {
-        int date_key PK
-        date date_day
-        int year
-        int quarter
-        int month
-    }
-    dim_commune {
-        string commune_code PK
-        string commune_name
-        string department_code
-    }
-    dim_property_type {
-        string property_type_key PK
-        string property_type_label
-    }
-```
+![Star schema: fact_sale and its three dimensions](docs/img/star-schema.svg)
 
 The business rules are in [fact_sale.sql](dbt/models/marts/fact_sale.sql). Every column is defined in the
 [data dictionary](docs/data-dictionary.md).

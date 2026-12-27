@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="t d" font-family="-apple-system, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+<title id="t">Star schema</title>
+<desc id="d">fact_sale is linked to dim_date by date_key, to dim_commune by commune_code and to dim_property_type by property_type_key.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="469" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<path d="M270 93H310.0V118H350" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="282" y="86" font-size="14" fill="#59636e" font-weight="400" text-anchor="middle">1</text>
+<text x="338" y="111" font-size="18" fill="#59636e" font-weight="400" text-anchor="middle">*</text>
+<path d="M270 325H310.0V168H350" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="282" y="318" font-size="14" fill="#59636e" font-weight="400" text-anchor="middle">1</text>
+<text x="338" y="161" font-size="18" fill="#59636e" font-weight="400" text-anchor="middle">*</text>
+<path d="M730 93H690.0V143H650" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="718" y="86" font-size="14" fill="#59636e" font-weight="400" text-anchor="middle">1</text>
+<text x="662" y="136" font-size="18" fill="#59636e" font-weight="400" text-anchor="middle">*</text>
+<rect x="350" y="40" width="300" height="346" rx="6" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+<path d="M350 78V46a6 6 0 0 1 6 -6H644a6 6 0 0 1 6 6V78z" fill="#0969da"/>
+<text x="364" y="65" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">fact_sale</text>
+<text x="364" y="98" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">sale_id</text>
+<text x="636" y="98" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">PK  string</text>
+<text x="364" y="123" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">date_key</text>
+<text x="636" y="123" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">FK  int</text>
+<text x="364" y="148" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">commune_code</text>
+<text x="636" y="148" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">FK  string</text>
+<text x="364" y="173" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">property_type_key</text>
+<text x="636" y="173" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">FK  string</text>
+<text x="364" y="198" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">sale_value_eur</text>
+<text x="636" y="198" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">number</text>
+<text x="364" y="223" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">built_area_m2</text>
+<text x="636" y="223" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">number</text>
+<text x="364" y="248" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">dwelling_units</text>
+<text x="636" y="248" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">int</text>
+<text x="364" y="273" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">land_area_m2</text>
+<text x="636" y="273" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">number</text>
+<text x="364" y="298" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">price_per_m2</text>
+<text x="636" y="298" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">number</text>
+<text x="364" y="323" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">is_mixed_use</text>
+<text x="636" y="323" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">boolean</text>
+<text x="364" y="348" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">is_multi_commune</text>
+<text x="636" y="348" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">boolean</text>
+<text x="364" y="373" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">is_price_outlier</text>
+<text x="636" y="373" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">boolean</text>
+<rect x="20" y="40" width="250" height="171" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<path d="M20 78V46a6 6 0 0 1 6 -6H264a6 6 0 0 1 6 6V78z" fill="#59636e"/>
+<text x="34" y="65" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">dim_date</text>
+<text x="34" y="98" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">date_key</text>
+<text x="256" y="98" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">PK  int</text>
+<text x="34" y="123" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">date_day</text>
+<text x="256" y="123" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">date</text>
+<text x="34" y="148" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">year</text>
+<text x="256" y="148" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">int</text>
+<text x="34" y="173" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">quarter</text>
+<text x="256" y="173" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">int</text>
+<text x="34" y="198" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">month</text>
+<text x="256" y="198" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">int</text>
+<rect x="20" y="272" width="250" height="96" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<path d="M20 310V278a6 6 0 0 1 6 -6H264a6 6 0 0 1 6 6V310z" fill="#59636e"/>
+<text x="34" y="297" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">dim_property_type</text>
+<text x="34" y="330" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">property_type_key</text>
+<text x="256" y="330" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">PK  string</text>
+<text x="34" y="355" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">property_type_label</text>
+<text x="256" y="355" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">string</text>
+<rect x="730" y="40" width="250" height="121" rx="6" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+<path d="M730 78V46a6 6 0 0 1 6 -6H974a6 6 0 0 1 6 6V78z" fill="#59636e"/>
+<text x="744" y="65" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">dim_commune</text>
+<text x="744" y="98" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">commune_code</text>
+<text x="966" y="98" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">PK  string</text>
+<text x="744" y="123" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">commune_name</text>
+<text x="966" y="123" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">string</text>
+<text x="744" y="148" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">department_code</text>
+<text x="966" y="148" font-size="14" fill="#59636e" font-weight="400" text-anchor="end" xml:space="preserve">string</text>
+<text x="20" y="442" font-size="14" fill="#59636e" font-weight="400" text-anchor="start">PK: primary key.  FK: foreign key.  1 to *: one row in the dimension, many sales.</text>
+</svg>

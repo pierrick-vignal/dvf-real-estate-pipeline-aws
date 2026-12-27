@@ -7,12 +7,7 @@
 
 ## How it is built
 
-```mermaid
-flowchart LR
-    A[(Gold tables<br/>DuckDB)] -->|SQL aggregates| B[dvf dashboard]
-    C[HTML template] --> B
-    B --> D[One HTML file]
-```
+`dvf dashboard` reads the gold tables in DuckDB and fills an HTML template: the output is one HTML file.
 
 `src/dvf_pipeline/dashboard.py` computes every figure in SQL for each combination of property
 type, period and commune. The page selects and draws those results; it computes no statistic.
